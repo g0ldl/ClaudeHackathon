@@ -1,70 +1,106 @@
-# Getting Started with Create React App
+# 🧠 NeuroLens
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Predict how the brain responds to visual content.**
 
-## Available Scripts
+NeuroLens simulates neural activation patterns for any visual input — UI screens, social media posts, presentation slides, advertisements, flyers — using Meta's [TribeV2](https://github.com/facebookresearch/tribev2) brain encoding model. Upload any image and get instant insights on attention capture, memory retention, and emotional response, mapped onto a 3D cortical surface.
 
-In the project directory, you can run:
+![React](https://img.shields.io/badge/React-18-blue)
+![Three.js](https://img.shields.io/badge/Three.js-r128-green)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## What It Does
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Upload any visual content** — screenshots, slides, social posts, ads, flyers, wireframes
+- **Select analysis dimensions** — Attention Capture, Memory & Retention, Emotional Response
+- **Get a neural engagement score** with plain-English interpretation
+- **Explore a 3D brain model** showing predicted cortical activation across 11 regions
+- **Receive actionable findings** tailored to your selected analysis focus
 
-### `npm test`
+## How It Works
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+NeuroLens is built on the research behind [TribeV2](https://github.com/facebookresearch/tribev2), a tri-modal foundation model from Meta FAIR that predicts fMRI brain responses to naturalistic stimuli.
 
-### `npm run build`
+**In production**, the pipeline would:
+1. Process visual input through **V-JEPA2-Giant** (self-supervised visual encoder)
+2. Feed features into an **8-layer temporal transformer** (D=1152)
+3. Predict **fMRI BOLD responses** across ~20,000 vertices on the **fsaverage5** cortical mesh
+4. Summarize activation across regions of interest (visual cortex, prefrontal, temporal, amygdala, hippocampus, insula, DMN)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+**This demo** uses real-time image analysis heuristics (contrast, edge density, saturation, color temperature) to simulate TribeV2's predictions in the browser — no GPU required.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Tech Stack
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- **React 18** — UI framework
+- **Three.js** — 3D brain visualization with interactive rotation
+- **CSS Keyframe Animations** — Parallax star field background with mouse tracking
+- **Canvas API** — Real-time image feature extraction
 
-### `npm run eject`
+## Getting Started
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Prerequisites
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- Node.js 18+
+- npm or yarn
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Install & Run
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+git clone https://github.com/YOUR_USERNAME/neuro-ux-analyzer.git
+cd neuro-ux-analyzer
+npm install
+npm start
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000).
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Project Structure
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```
+neuro-ux-analyzer/
+├── public/
+│   ├── index.html
+│   ├── ZwADbt.gif          # fMRI brain scan visualization
+│   └── bU76sv.gif          # decorative asset
+├── src/
+│   ├── App.js              # entire application
+│   └── index.js            # React entry point
+└── package.json
+```
 
-### Code Splitting
+## Deploy to GitHub Pages
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+npm install gh-pages
 
-### Analyzing the Bundle Size
+# Add to package.json:
+# "homepage": "https://YOUR_USERNAME.github.io/neuro-ux-analyzer"
+# "predeploy": "npm run build"
+# "deploy": "gh-pages -d build"
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+npm run deploy
+```
 
-### Making a Progressive Web App
+## Analysis Dimensions
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+| Dimension | What It Measures | Key Brain Regions |
+|---|---|---|
+| **Attention Capture** | Visual salience, gaze anchoring, focus retention | Visual cortex (V1-V4), Parietal cortex, DMN |
+| **Memory & Retention** | Encoding strength, recall likelihood | Hippocampus, Temporal lobe, Amygdala, Fusiform |
+| **Emotional Response** | Limbic activation, affective valence | Insula, Amygdala, Limbic circuits |
 
-### Advanced Configuration
+## Built On
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- [TribeV2](https://github.com/facebookresearch/tribev2) — A foundation model of vision, audition, and language for in-silico neuroscience (Meta FAIR)
+- [fsaverage5](https://nilearn.github.io/dev/modules/description/fsaverage5.html) — Standard cortical surface mesh from FreeSurfer
 
-### Deployment
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+MIT
 
-### `npm run build` fails to minify
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+<p align="center">
+  <sub>Built for demonstration purposes. Production deployment would require GPU infrastructure to run the full TribeV2 encoding pipeline.</sub>
+</p>
